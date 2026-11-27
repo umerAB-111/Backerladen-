@@ -36,9 +36,12 @@ export default function TwoImageThree({
     container.appendChild(renderer.domElement);
 
     // 3. Texture Loader
+    const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+    const withBasePath = (src: string) =>
+      src.startsWith("/") ? `${basePath}${src}` : src;
     const loader = new THREE.TextureLoader();
-    const tex1 = loader.load(image1);
-    const tex2 = loader.load(image2);
+    const tex1 = loader.load(withBasePath(image1));
+    const tex2 = loader.load(withBasePath(image2));
 
     tex1.minFilter = THREE.LinearFilter;
     tex1.generateMipmaps = false;
