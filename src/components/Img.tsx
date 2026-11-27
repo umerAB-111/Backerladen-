@@ -1,4 +1,4 @@
-const basePath = "/Backerladen-";
+const basePath = process.env.BASE_PATH || "";
 
 export default function Img({
   src,

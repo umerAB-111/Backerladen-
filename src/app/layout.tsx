@@ -1,22 +1,38 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const playfair = Playfair_Display({
+  variable: "--font-serif",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Bäckerladen – Frisches Brot & Brötchen",
-  description: "Handgemachtes Brot und Brötchen aus traditioneller Bäckerei. Mit Liebe gebacken.",
+  title: "Bäckerladen – Traditionelle Handwerksbäckerei",
+  description: "Handgemachtes Brot und knusprige Brötchen aus traditioneller Bäckerei. Jeden Tag frisch mit natürlichen Zutaten gebacken.",
+  openGraph: {
+    title: "Bäckerladen – Traditionelle Handwerksbäckerei",
+    description: "Handgemachtes Brot & knusprige Brötchen aus traditioneller Backkunst – jeden Morgen ofenfrisch ab 6 Uhr.",
+    images: [
+      {
+        url: "/images/bakery-artisan-hero.png",
+        width: 1200,
+        height: 630,
+        alt: "Bäckerladen Handwerksbrot und Feingebäck",
+      },
+    ],
+    locale: "de_DE",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -27,9 +43,9 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${jakartaSans.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary-light selection:text-white">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -1,19 +1,109 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #FDF8F3;
-  --color-foreground: #3D2B1F;
-  --color-primary: #8B5E3C;
-  --color-primary-light: #D4A574;
-  --color-secondary: #5C7A4A;
-  --color-secondary-light: #8FAA7E;
-  --color-cream: #F5EDE0;
-  --color-dark: #2C1810;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Colour Tokens (Default / Light) ─────────── */
+  --color-background: #FAF7F2;
+  --color-foreground: #1E1712;
+
+  --color-primary:        #7A4822;
+  --color-primary-light:  #C48342;
+  --color-primary-pale:   #F3E8D9;
+
+  --color-secondary:      #436235;
+  --color-secondary-light:#6B8F57;
+
+  --color-cream:  #F2E9DC;
+  --color-sand:   #E4D4BE;
+  --color-dark:   #19100A;
+  --color-muted:  #685749;
+
+  /* ── Typography ──────────────────────────────── */
+  --font-sans:   var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif:  var(--font-serif), Georgia, serif;
+}
+
+/* ── Dark Mode Token Overrides ────────────────── */
+.dark {
+  --color-background: #140E0A;
+  --color-foreground: #F5EFEB;
+
+  --color-primary:        #D48F4E;
+  --color-primary-light:  #E8AD6E;
+  --color-primary-pale:   #2A1D15;
+
+  --color-secondary:      #7EA668;
+  --color-secondary-light:#96C080;
+
+  --color-cream:  #241812;
+  --color-sand:   #38271E;
+  --color-dark:   #0C0805;
+  --color-muted:  #B59E8C;
+}
+
+/* ── Base ────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
+  font-family: var(--font-sans);
   background: var(--color-background);
   color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* Dark mode styling for cards and panels */
+.dark .bg-white {
+  background-color: #1F150F !important;
+  color: #F5EFEB;
+}
+
+.dark .bg-white\/90,
+.dark .bg-white\/95,
+.dark .bg-white\/96,
+.dark .bg-white\/98 {
+  background-color: rgba(26, 18, 13, 0.92) !important;
+}
+
+.dark .text-dark {
+  color: #F5EFEB !important;
+}
+
+.dark .border-cream,
+.dark .border-sand {
+  border-color: rgba(228, 212, 190, 0.12) !important;
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { 
+  width: 6px; 
+}
+::-webkit-scrollbar-track { 
+  background: var(--color-cream); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-light);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* ── Focus ───────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.perspective-800 {
+  perspective: 800px;
 }
