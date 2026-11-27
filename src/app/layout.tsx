@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const jakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -17,6 +18,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://backerladen.vercel.app"),
   title: "Bäckerladen – Traditionelle Handwerksbäckerei",
   description: "Handgemachtes Brot und knusprige Brötchen aus traditioneller Bäckerei. Jeden Tag frisch mit natürlichen Zutaten gebacken.",
   openGraph: {
@@ -49,6 +51,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

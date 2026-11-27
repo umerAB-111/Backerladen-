@@ -63,8 +63,8 @@ export default function ArtisanOvenShowcase() {
     scene.add(breadGroup);
 
     // Base bread geometry: Spheroid modified for rustic organic form
-    const breadGeo = new THREE.SphereGeometry(1.8, 64, 48);
-    breadGeo.scale(1.4, 0.85, 1.05);
+    const breadGeo = new THREE.SphereGeometry(1.9, 72, 54);
+    breadGeo.scale(1.42, 0.88, 1.08);
 
     // Procedural deform for organic artisan loaf shape
     const pos = breadGeo.attributes.position;
@@ -73,13 +73,13 @@ export default function ArtisanOvenShowcase() {
       let y = pos.getY(i);
       let z = pos.getZ(i);
 
-      // Flatten bottom slightly for bread sitting on baking stone
-      if (y < -0.4) {
-        y *= 0.65;
+      // Flatten bottom for authentic hearth-baked shape
+      if (y < -0.3) {
+        y *= 0.62;
       }
 
-      // Add gentle organic bumpiness
-      const noise = Math.sin(x * 3.5) * Math.cos(z * 3.5) * 0.08;
+      // Add rustic organic undulations
+      const noise = (Math.sin(x * 3.8) * Math.cos(z * 3.8) * 0.09) + (Math.sin(x * 7.5 + z * 5.0) * 0.03);
       x += noise;
       z += noise;
 
@@ -87,39 +87,53 @@ export default function ArtisanOvenShowcase() {
     }
     breadGeo.computeVertexNormals();
 
-    // Procedural Crust Texture
+    // Procedural Crust & Flour Texture (1024x1024 High-Res)
     const canvas = document.createElement("canvas");
-    canvas.width = 512;
-    canvas.height = 512;
+    canvas.width = 1024;
+    canvas.height = 1024;
     const ctx = canvas.getContext("2d")!;
 
-    // Base crust color
-    const grad = ctx.createLinearGradient(0, 0, 512, 512);
-    grad.addColorStop(0, "#7A4822");
-    grad.addColorStop(0.35, "#C48342");
-    grad.addColorStop(0.7, "#5c3315");
-    grad.addColorStop(1, "#3c200c");
+    // Rich oven-baked crust color gradient
+    const grad = ctx.createRadialGradient(512, 360, 80, 512, 512, 580);
+    grad.addColorStop(0, "#D89656");    // Goldbraune Wölbung
+    grad.addColorStop(0.25, "#B87333"); // Geröstetes Karamell
+    grad.addColorStop(0.55, "#7A421E"); // Dunkle Kruste
+    grad.addColorStop(0.85, "#4E250E"); // Herzhafte Röstung
+    grad.addColorStop(1, "#2C1205");    // Unterboden
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 512, 512);
+    ctx.fillRect(0, 0, 1024, 1024);
 
-    // Flour dust splatters on top
-    for (let i = 0; i < 450; i++) {
-      const px = Math.random() * 512;
-      const py = Math.random() * 512;
-      const pr = 1 + Math.random() * 3.5;
-      ctx.fillStyle = `rgba(245, 238, 226, ${0.15 + Math.random() * 0.45})`;
+    // Micro-surface crackles / porous crust grain
+    for (let i = 0; i < 4000; i++) {
+      const px = Math.random() * 1024;
+      const py = Math.random() * 1024;
+      const pr = 0.5 + Math.random() * 1.5;
+      ctx.fillStyle = Math.random() > 0.5 ? "rgba(40, 15, 5, 0.25)" : "rgba(255, 210, 160, 0.15)";
+      ctx.beginPath();
+      ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Authentic Baker's Flour Dusting (Mehlstaub)
+    for (let i = 0; i < 900; i++) {
+      const px = Math.random() * 1024;
+      const py = Math.random() * 650; // Hauptsächlich auf der Oberseite
+      const pr = 1 + Math.random() * 4.2;
+      ctx.fillStyle = `rgba(248, 242, 232, ${0.12 + Math.random() * 0.48})`;
       ctx.beginPath();
       ctx.arc(px, py, pr, 0, Math.PI * 2);
       ctx.fill();
     }
 
     const crustTexture = new THREE.CanvasTexture(canvas);
+    crustTexture.wrapS = THREE.RepeatWrapping;
+    crustTexture.wrapT = THREE.ClampToEdgeWrapping;
 
     const breadMat = new THREE.MeshStandardMaterial({
       map: crustTexture,
-      roughness: 0.68,
-      metalness: 0.08,
-      color: new THREE.Color("#d49052"),
+      roughness: 0.65,
+      metalness: 0.05,
+      color: new THREE.Color("#e29b5d"),
     });
 
     const breadMesh = new THREE.Mesh(breadGeo, breadMat);
@@ -129,15 +143,16 @@ export default function ArtisanOvenShowcase() {
     const scoreGroup = new THREE.Group();
     for (let j = -2; j <= 2; j++) {
       const curve = new THREE.CubicBezierCurve3(
-        new THREE.Vector3(j * 0.65 - 0.2, 0.8, -0.6),
-        new THREE.Vector3(j * 0.65, 0.95, -0.1),
-        new THREE.Vector3(j * 0.65 + 0.1, 0.85, 0.4),
-        new THREE.Vector3(j * 0.65 + 0.3, 0.7, 0.7)
+        new THREE.Vector3(j * 0.68 - 0.22, 0.82, -0.65),
+        new THREE.Vector3(j * 0.68, 0.98, -0.1),
+        new THREE.Vector3(j * 0.68 + 0.12, 0.88, 0.45),
+        new THREE.Vector3(j * 0.68 + 0.32, 0.72, 0.75)
       );
-      const scoreGeo = new THREE.TubeGeometry(curve, 24, 0.045, 8, false);
+      const scoreGeo = new THREE.TubeGeometry(curve, 32, 0.055, 10, false);
       const scoreMat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color("#f1d5ad"),
-        roughness: 0.9,
+        color: new THREE.Color("#f8e5c8"), // Frische, helle Teigkrume im Einschnitt
+        roughness: 0.85,
+        metalness: 0.02,
       });
       const scoreMesh = new THREE.Mesh(scoreGeo, scoreMat);
       scoreGroup.add(scoreMesh);
@@ -145,28 +160,28 @@ export default function ArtisanOvenShowcase() {
     breadGroup.add(scoreGroup);
 
     // ── 5. Swirling Golden Hearth & Flour Dust Particles ─────
-    const pCount = 140;
+    const pCount = 180;
     const pGeo = new THREE.BufferGeometry();
     const pPos = new Float32Array(pCount * 3);
     const pVelo = new Float32Array(pCount * 3);
 
     for (let k = 0; k < pCount; k++) {
-      pPos[k * 3] = (Math.random() - 0.5) * 8;
-      pPos[k * 3 + 1] = (Math.random() - 0.5) * 5;
-      pPos[k * 3 + 2] = (Math.random() - 0.5) * 6;
+      pPos[k * 3] = (Math.random() - 0.5) * 8.5;
+      pPos[k * 3 + 1] = (Math.random() - 0.5) * 5.5;
+      pPos[k * 3 + 2] = (Math.random() - 0.5) * 6.5;
 
-      pVelo[k * 3] = (Math.random() - 0.5) * 0.005;
-      pVelo[k * 3 + 1] = 0.003 + Math.random() * 0.008; // float upward
-      pVelo[k * 3 + 2] = (Math.random() - 0.5) * 0.005;
+      pVelo[k * 3] = (Math.random() - 0.5) * 0.006;
+      pVelo[k * 3 + 1] = 0.004 + Math.random() * 0.01; // float upward
+      pVelo[k * 3 + 2] = (Math.random() - 0.5) * 0.006;
     }
 
     pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
 
     const pMat = new THREE.PointsMaterial({
-      size: 0.12,
-      color: new THREE.Color("#fce3b8"),
+      size: 0.13,
+      color: new THREE.Color("#ffe0a8"),
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.75,
       blending: THREE.AdditiveBlending,
     });
 
@@ -193,11 +208,13 @@ export default function ArtisanOvenShowcase() {
       prevMouseX = e.clientX;
       prevMouseY = e.clientY;
 
-      velX = deltaX * 0.007;
-      velY = deltaY * 0.007;
+      velX = deltaX * 0.009;
+      velY = deltaY * 0.009;
 
       breadGroup.rotation.y += velX;
       breadGroup.rotation.x += velY;
+      // Sanfte Neigungsbegrenzung für natürliche Präsentation
+      breadGroup.rotation.x = Math.max(-0.65, Math.min(0.65, breadGroup.rotation.x));
     };
 
     const onPointerUp = () => {
@@ -218,28 +235,32 @@ export default function ArtisanOvenShowcase() {
 
       // Inertia & Auto-Gentle Rotation
       if (!isDragging) {
-        velX *= 0.94;
-        velY *= 0.94;
-        breadGroup.rotation.y += velX + 0.004;
+        velX *= 0.95;
+        velY *= 0.95;
+        breadGroup.rotation.y += velX + 0.005; // Geschmeidige Dauerrotation
         breadGroup.rotation.x += velY;
+        breadGroup.rotation.x *= 0.98; // Zieht sanft zur Augenhöhe zurück
       }
 
       // Floating breathing motion
-      breadGroup.position.y = Math.sin(elapsed * 1.6) * 0.12;
+      breadGroup.position.y = Math.sin(elapsed * 1.5) * 0.14;
 
-      // Dynamic Hearth fire flicker
-      hearthGlow.intensity = 2.4 + Math.sin(elapsed * 7) * 0.5 + Math.cos(elapsed * 13) * 0.3;
+      // Dynamic Hearth fire flicker & Warmth
+      hearthGlow.intensity = 2.6 + Math.sin(elapsed * 6.5) * 0.6 + Math.cos(elapsed * 12.5) * 0.35;
 
       // Mode switch reactive colors
       if (modeRef.current === "glow") {
-        hearthGlow.color.setHex(0xff4a00);
-        breadMat.color.setHex(0xe08b43);
+        hearthGlow.color.setHex(0xff3f00);
+        breadMat.color.setHex(0xeb9146);
+        rimLight.intensity = 3.2;
       } else if (modeRef.current === "crumb") {
-        hearthGlow.color.setHex(0xffaa44);
-        breadMat.color.setHex(0xf3d29f);
+        hearthGlow.color.setHex(0xffb355);
+        breadMat.color.setHex(0xf7d8a6);
+        rimLight.intensity = 2.0;
       } else {
         hearthGlow.color.setHex(0xff6e1a);
-        breadMat.color.setHex(0xd49052);
+        breadMat.color.setHex(0xe29b5d);
+        rimLight.intensity = 2.4;
       }
 
       // Animate floating flour / oven ember dust

@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import SpotlightCard from "@/components/SpotlightCard";
 import AccessibleAccordion from "@/components/AccessibleAccordion";
 import ArtisanOvenShowcaseWrapper from "@/components/ArtisanOvenShowcaseWrapper";
+import DigitalClock from "@/components/DigitalClock";
 
 const testimonials = [
   { text: "Das beste Bauernbrot weit und breit! Seit ich beim Bäckerladen kaufe, will ich kein Brot mehr aus dem Supermarkt.", name: "Anna M.", role: "Stammkundin", initials: "AM" },
@@ -23,52 +24,61 @@ export default function Home() {
 
         {/* Left text panel */}
         <div className="relative z-10 flex flex-col justify-center bg-background lg:w-[48%] px-8 sm:px-14 lg:px-20 py-24 lg:py-0">
-          {/* Top label */}
-          <div className="flex items-center gap-3 mb-8">
-            <span className="w-8 h-px bg-primary-light" />
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-primary-light">
-              Tradition & Leidenschaft · Seit 2024
-            </span>
+          {/* Top label & Digital Clock */}
+          <div className="flex flex-col gap-4 mb-8">
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-px bg-primary-light" />
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-primary-light">
+                <span className="w-2 h-2 rounded-full bg-secondary-light animate-pulse" />
+                Ofenfrische Tradition · 100% Natursauerteig
+              </span>
+            </div>
+
+            {/* Digitale Backstuben-Uhr */}
+            <div className="self-start">
+              <DigitalClock />
+            </div>
           </div>
 
           <h1 className="font-serif text-[clamp(2.8rem,6vw,5.2rem)] leading-[1.08] text-dark">
-            Frisch
+            Echtes Brot.
             <br />
-            <span className="italic font-serif text-primary">gebacken.</span>
+            <span className="italic font-serif text-primary">Reines Handwerk.</span>
             <br />
-            Mit Liebe.
+            Jeden Morgen frisch.
           </h1>
 
-          <p className="mt-8 text-base sm:text-lg text-muted leading-relaxed max-w-sm">
-            Handgemachtes Brot & knusprige Brötchen aus traditioneller Backkunst – jeden Morgen ofenfrisch für Sie.
+          <p className="mt-8 text-base sm:text-lg text-muted leading-relaxed max-w-md">
+            Keine Backmischungen, keine Eile: Wir geben unserem Teig bis zu 24 Stunden Ruhezeit für unvergleichliches Aroma, zarte Krume und eine goldbraune Kruste.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
               href="/sortiment"
-              className="group flex items-center gap-3 px-8 py-4 bg-primary text-white text-xs font-bold uppercase tracking-[0.15em] rounded-full hover:bg-primary-light transition-all duration-300 shadow-lg shadow-primary/25"
+              className="group flex items-center gap-3 px-8 py-4 bg-primary text-white text-xs font-bold uppercase tracking-[0.15em] rounded-full hover:bg-primary-light transition-all duration-300 shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5"
             >
               Sortiment entdecken
-              <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px] group-hover:translate-x-1 transition-transform">→</span>
+              <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[11px] group-hover:translate-x-1 transition-transform">→</span>
             </Link>
             <Link
-              href="/ueber-uns"
-              className="flex items-center gap-2 px-8 py-4 border border-sand text-dark text-xs font-bold uppercase tracking-[0.15em] rounded-full hover:border-primary hover:text-primary transition-all duration-300"
+              href="/kontakt"
+              className="flex items-center gap-2 px-8 py-4 border border-sand bg-white/60 text-dark text-xs font-bold uppercase tracking-[0.15em] rounded-full hover:border-primary hover:text-primary hover:bg-white transition-all duration-300 shadow-sm"
             >
-              Über uns
+              Vorbestellen & Abholen
             </Link>
           </div>
 
           {/* Stats row */}
           <div className="mt-16 pt-10 border-t border-cream grid grid-cols-3 gap-6">
             {[
-              { n: "100+", l: "Produkte" },
-              { n: "0", l: "Zusätze" },
-              { n: "6:00", l: "Öffnung" },
+              { n: "24h", l: "Teigruhe", sub: "Für volles Aroma" },
+              { n: "100%", l: "Natursauerteig", sub: "Ohne Chemie" },
+              { n: "06:00", l: "Ofenfrisch", sub: "Täglich bereit" },
             ].map((s) => (
               <div key={s.l}>
-                <p className="font-serif text-3xl text-primary font-bold">{s.n}</p>
-                <p className="text-xs uppercase tracking-widest text-muted mt-1">{s.l}</p>
+                <p className="font-serif text-2xl sm:text-3xl text-primary font-bold">{s.n}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-dark mt-1">{s.l}</p>
+                <p className="text-[11px] text-muted hidden sm:block mt-0.5">{s.sub}</p>
               </div>
             ))}
           </div>

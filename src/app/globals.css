@@ -7,15 +7,15 @@
 
   --color-primary:        #7A4822;
   --color-primary-light:  #C48342;
-  --color-primary-pale:   #F3E8D9;
+  --color-primary-pale:   #F5EDE0;
 
-  --color-secondary:      #436235;
-  --color-secondary-light:#6B8F57;
+  --color-secondary:      #3E5D31;
+  --color-secondary-light:#658B52;
 
-  --color-cream:  #F2E9DC;
+  --color-cream:  #F4ECE1;
   --color-sand:   #E4D4BE;
   --color-dark:   #19100A;
-  --color-muted:  #685749;
+  --color-muted:  #6D5B4D;
 
   /* ── Typography ──────────────────────────────── */
   --font-sans:   var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -58,6 +58,19 @@ body {
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif);
   letter-spacing: -0.015em;
+}
+
+/* Subtile Bäckerei-Textur & Badge Hilfsklassen */
+.badge-artisan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 9999px;
 }
 
 /* Dark mode styling for cards and panels */
